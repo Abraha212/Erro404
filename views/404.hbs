@@ -1,0 +1,55 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Oops! 404 - Página Não Encontrada</title>
+  <link rel="stylesheet" href="/styles.css">
+</head>
+<body>
+  <div class="container">
+    <div class="astronaut-container">
+      <div class="astronaut">👨‍🚀</div>
+    </div>
+    <div class="glitch-wrapper">
+      <h1 class="glitch" data-text="404">404</h1>
+    </div>
+    <div class="message-container">
+      <p id="funny-phrase">Parece que você navegou para fora do universo conhecido.</p>
+    </div>
+    <a href="/" class="home-button">Me tire daqui!</a>
+  </div>
+
+  <script>
+    const phrases = [
+      "Oops! Parece que você tropeçou nos fios e caiu no vazio da internet.",
+      "A página que você procura foi abduzida por alienígenas 👽.",
+      "Erro 404: A página não foi encontrada ou o estagiário apagou sem querer.",
+      "Você navegou tão fundo que encontrou o fim da internet.",
+      "Nem vidente consegue achar a página que você quer.",
+      "404. A página fugiu para não pagar os boletos.",
+      "A paciência é uma virtude, mas esta página não vai carregar nunca."
+    ];
+
+    function changePhrase() {
+      const phraseElement = document.getElementById('funny-phrase');
+      
+      // Fade out
+      phraseElement.style.opacity = 0;
+      
+      setTimeout(() => {
+        const randomIndex = Math.floor(Math.random() * phrases.length);
+        phraseElement.textContent = phrases[randomIndex];
+        // Fade in
+        phraseElement.style.opacity = 1;
+      }, 500); // Wait for fade out duration
+    }
+
+    // Change phrase every 5 seconds
+    setInterval(changePhrase, 5000);
+    
+    // Set a random phrase slightly after load
+    setTimeout(changePhrase, 200);
+  </script>
+</body>
+</html>
